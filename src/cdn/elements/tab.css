@@ -5,6 +5,14 @@
   border-radius: 0;
 }
 
+.tabs.scroll {
+  scrollbar-width: none;
+}
+
+.tabs.scroll::-webkit-scrollbar {
+  display: none;
+}
+
 .tabs:not(.left-align, .right-align, .center-align) {
   justify-content: space-around;
 }
