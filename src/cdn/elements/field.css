@@ -112,6 +112,7 @@
   resize: none;
   text-align: start;
   cursor: text;
+  inline-size: 100%;
 }
 
 input::-webkit-date-and-time-value {

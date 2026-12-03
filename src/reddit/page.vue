@@ -59,7 +59,7 @@ div(v-show="data.showPage")
       button.chip.l
         i campaign
         span Advertise
-      div(data-ui="#menu-settings")
+      .l(data-ui="#menu-settings")
         button.transparent.small-round.small-padding
           img.responsive(alt="", :src="'/reddit-profile.png'")
           span.vertical.small-text.left-align
