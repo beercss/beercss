@@ -36,6 +36,20 @@ body {
   letter-spacing: 0.0125rem;
 }
 
+body ::-webkit-scrollbar,
+body ::-webkit-scrollbar-thumb,
+body ::-webkit-scrollbar-button {
+  background: none;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 1rem;
+}
+
+body :is(:hover)::-webkit-scrollbar-thumb,
+body :has(:focus)::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+}
+
 @media (pointer: coarse) {
   body:has(input[type=range]:focus) {
     overflow: hidden;

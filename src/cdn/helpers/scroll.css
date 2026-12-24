@@ -3,8 +3,9 @@
   scrollbar-width: none;
 }
 
-.scroll:hover {
-  scrollbar-width: thin;
+.scroll:is(:hover),
+.scroll:has(:focus) {
+  scrollbar-width: auto;
 }
 
 .no-scroll {
@@ -12,17 +13,16 @@
 }
 
 @supports (-moz-orient: block) {
-  .scroll:hover {
+  .scroll:is(:hover),
+  .scroll:has(:focus) {
     padding-block-end: max(var(--_padding), 0.75rem);
   }
 }
 
 @media (pointer: coarse) {
-  .scroll:hover {
+  .scroll:is(:hover),
+  .scroll:has(:focus) {
     scrollbar-width: none;
-  }
-
-  .scroll::-webkit-scrollbar {
-    display: none;
+    padding-block-end: max(var(--_padding), 0);
   }
 }
