@@ -36,20 +36,6 @@ body {
   letter-spacing: 0.0125rem;
 }
 
-body ::-webkit-scrollbar,
-body ::-webkit-scrollbar-thumb,
-body ::-webkit-scrollbar-button {
-  background: none;
-  inline-size: 0.4rem;
-  block-size: 0.4rem;
-  border-radius: 1rem;
-}
-
-body :is(:focus, :hover)::-webkit-scrollbar-thumb,
-body :has(:focus, :hover)::-webkit-scrollbar-thumb {
-  background: var(--active);
-}
-
 @media (pointer: coarse) {
   body:has(input[type=range]:focus) {
     overflow: hidden;
@@ -57,10 +43,6 @@ body :has(:focus, :hover)::-webkit-scrollbar-thumb {
 
   body:has(dialog[open], dialog.active) {
     overflow: hidden;
-  }
-
-  :is(.tabs, nav .row):not(.vertical).scroll::-webkit-scrollbar {
-    display: none;
   }
 }
 

@@ -1,7 +1,28 @@
 .scroll {
   overflow: auto;
+  scrollbar-width: none;
+}
+
+.scroll:hover {
+  scrollbar-width: thin;
 }
 
 .no-scroll {
   overflow: hidden;
+}
+
+@supports (-moz-orient: block) {
+  .scroll:hover {
+    padding-block-end: max(var(--_padding), 0.75rem);
+  }
+}
+
+@media (pointer: coarse) {
+  .scroll:hover {
+    scrollbar-width: none;
+  }
+
+  .scroll::-webkit-scrollbar {
+    display: none;
+  }
 }
