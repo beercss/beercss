@@ -1,1 +1,1 @@
-.scroll{overflow:auto}.no-scroll{overflow:hidden}
+.scroll{overflow:auto;scrollbar-width:none}.scroll:has(:focus),.scroll:is(:hover){scrollbar-width:auto}.no-scroll{overflow:hidden}@supports (-moz-orient:block){.scroll:has(:focus),.scroll:is(:hover){padding-block-end:max(var(--_padding),.75rem)}}@media (pointer:coarse){.scroll:has(:focus),.scroll:is(:hover){scrollbar-width:none;padding-block-end:max(var(--_padding),0)}}

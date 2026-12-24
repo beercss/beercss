@@ -46,6 +46,11 @@ active
 </div>
 ```
 
+## Scrollable tabs
+
+Use `class="tabs scroll left-align"` when the tabs may overflow. The row remains horizontally
+scrollable, with its scrollbar hidden to keep the active tab indicator clear.
+
 ## Triggers 
 
 #### To active a tab

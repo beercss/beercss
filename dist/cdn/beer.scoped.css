@@ -43,28 +43,28 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(material-symbols-outlined.woff2) format("woff2"), url(https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/material-symbols-outlined.woff2) format("woff2");
+  src: url(material-symbols-outlined.woff2) format("woff2"), url(https://cdn.jsdelivr.net/npm/beercss@5.0.4/dist/cdn/material-symbols-outlined.woff2) format("woff2");
 }
 @font-face {
   font-family: "Material Symbols Rounded";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(material-symbols-rounded.woff2) format("woff2"), url(https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/material-symbols-rounded.woff2) format("woff2");
+  src: url(material-symbols-rounded.woff2) format("woff2"), url(https://cdn.jsdelivr.net/npm/beercss@5.0.4/dist/cdn/material-symbols-rounded.woff2) format("woff2");
 }
 @font-face {
   font-family: "Material Symbols Sharp";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(material-symbols-sharp.woff2) format("woff2"), url(https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/material-symbols-sharp.woff2) format("woff2");
+  src: url(material-symbols-sharp.woff2) format("woff2"), url(https://cdn.jsdelivr.net/npm/beercss@5.0.4/dist/cdn/material-symbols-sharp.woff2) format("woff2");
 }
 @font-face {
   font-family: "Material Symbols Subset";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(material-symbols-subset.woff2) format("woff2"), url(https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/material-symbols-subset.woff2) format("woff2");
+  src: url(material-symbols-subset.woff2) format("woff2"), url(https://cdn.jsdelivr.net/npm/beercss@5.0.4/dist/cdn/material-symbols-subset.woff2) format("woff2");
 }
 :root {
   --size: 1rem;
@@ -98,22 +98,19 @@
   font-family: var(--font);
   font-size: 0.875rem;
   line-height: 1.5rem;
-  letter-spacing: 0.0313rem;
+  letter-spacing: 0.0125rem;
 }
-@media (pointer: fine) {
-  :is(.beer, beer-css) ::-webkit-scrollbar,
-  :is(.beer, beer-css) ::-webkit-scrollbar-thumb,
-  :is(.beer, beer-css) ::-webkit-scrollbar-button {
-    background: none;
-    inline-size: 0.4rem;
-    block-size: 0.4rem;
-  }
-
-  :is(.beer, beer-css) :is(:focus, :hover)::-webkit-scrollbar-thumb,
-  :is(.beer, beer-css) :has(:focus, :hover)::-webkit-scrollbar-thumb {
-    background: var(--outline);
-    border-radius: 1rem;
-  }
+:is(.beer, beer-css) ::-webkit-scrollbar,
+:is(.beer, beer-css) ::-webkit-scrollbar-thumb,
+:is(.beer, beer-css) ::-webkit-scrollbar-button {
+  background: none;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 1rem;
+}
+:is(.beer, beer-css) :is(:hover)::-webkit-scrollbar-thumb,
+:is(.beer, beer-css) :has(:focus)::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
 }
 @media (pointer: coarse) {
   :is(.beer, beer-css):has(input[type=range]:focus) {
@@ -224,7 +221,6 @@
   vertical-align: middle;
   color: inherit;
   margin: 0;
-  padding: 0;
   border-radius: inherit;
   box-sizing: border-box;
 }
@@ -267,9 +263,6 @@ label {
 }
 :not(.grid, nav, .row) > :not(progress.max) + :is(address, article, blockquote, code, .field, fieldset, form, .grid, h1, h2, h3, h4, h5, h6, nav, ol, p, pre, .row, section, aside, table, .tabs, ul):not([class*='margin'], .right, .left, .top, .bottom) {
   margin-block-start: 1rem;
-}
-:has(> [class*='margin']) {
-  padding: 0.1px;
 }
 :is(a, button, .button, .chip, summary):focus-visible {
   outline: 0.125rem solid var(--primary);
@@ -1498,9 +1491,27 @@ nav:is(.left, .right, .bottom, .top):not(.max) a.active {
 }
 .scroll {
   overflow: auto;
+  scrollbar-width: none;
+}
+.scroll:is(:hover),
+.scroll:has(:focus) {
+  scrollbar-width: auto;
 }
 .no-scroll {
   overflow: hidden;
+}
+@supports (-moz-orient: block) {
+  .scroll:is(:hover),
+  .scroll:has(:focus) {
+    padding-block-end: max(var(--_padding), 0.75rem);
+  }
+}
+@media (pointer: coarse) {
+  .scroll:is(:hover),
+  .scroll:has(:focus) {
+    scrollbar-width: none;
+    padding-block-end: max(var(--_padding), 0);
+  }
 }
 .shadow {
   background-color: #00000050;
@@ -1548,7 +1559,7 @@ nav:is(.left, .right, .bottom, .top):not(.max) a.active {
   block-size: 36rem !important;
 }
 .wrap {
-  display: block;
+  display: flow-root;
   white-space: normal;
 }
 .no-wrap:not(menu) {
@@ -1842,7 +1853,7 @@ button {
   color: var(--inverse-on-surface) !important;
   border-color: var(--inverse-surface) !important;
 }
-:is(.button, button):not(.chip):active,
+:is(.button, button):not(.chip):not(:disabled, [disabled]):active,
 :is(.button, button):not(.chip).active {
   border-radius: 0.5rem !important;
 }
@@ -1853,7 +1864,7 @@ article {
   color: var(--on-surface);
   padding: var(--_padding);
   border-radius: 0.75rem;
-  display: block;
+  display: flow-root;
   transition: transform var(--speed3), border-radius var(--speed3), padding var(--speed3);
 }
 article.small {
@@ -1907,7 +1918,7 @@ dialog {
   --_padding: 1.5rem;
   --_top: calc(var(--_padding, 0) + var(--top, 0));
   --_bottom: calc(var(--_padding, 0) + var(--bottom, 0));
-  display: block;
+  display: flow-root;
   visibility: hidden;
   border: none;
   opacity: 0;
@@ -2038,7 +2049,7 @@ hr,
   min-block-size: auto;
   block-size: 0.0625rem;
   background-color: var(--outline-variant);
-  display: block;
+  display: flow-root;
 }
 hr + *,
 [class*=divider] + * {
@@ -2190,6 +2201,7 @@ details[open]::details-content {
   resize: none;
   text-align: start;
   cursor: text;
+  inline-size: 100%;
 }
 input::-webkit-date-and-time-value {
   text-align: start;
@@ -2379,7 +2391,7 @@ input[type=number] {
 }
 .field.label.border:not(.fill) > label::after {
   content: "";
-  display: block;
+  display: flow-root;
   margin: 0.5rem 0 0 0;
   border-block-start: 0.0625rem solid var(--outline);
   block-size: 1rem;
@@ -3272,7 +3284,8 @@ nav.row {
 :is(nav, .row).large-space {
   gap: 2rem;
 }
-:is(nav, .row) .max {
+:is(nav, .row) .max,
+li > :is(nav, .row) {
   flex: 1;
 }
 :is(nav, .row).wrap {
@@ -3368,7 +3381,7 @@ nav.max > header > .extend {
   padding: 0 var(--_padding);
 }
 nav.max > header > .extend > span:not([class]) {
-  display: block;
+  display: flow-root;
   margin-inline-start: var(--_padding);
 }
 nav.max > header > .extend > :is(img, svg) + span {
@@ -3553,7 +3566,7 @@ nav.group.connected > :is(.button, button).active {
   color: var(--on-secondary-container);
 }
 nav.group:is(.connected, .split) > :is(.button, button).active,
-nav.split > :is(.button, button):active {
+nav.split > :is(.button, button):not(:disabled, [disabled]):active {
   border-radius: 2rem !important;
 }
 :is(.scroll, .no-scroll, .no-space, .tabs, .tabbed) > :focus-visible {
@@ -4708,7 +4721,7 @@ menu:active ~ .tooltip,
   --_space: -0.5rem;
 }
 .tooltip.max {
-  display: block;
+  display: flow-root;
   font-size: inherit;
   white-space: normal;
   text-align: start;
@@ -4730,7 +4743,7 @@ h6,
 .h5,
 .h6 {
   font-weight: 400;
-  display: block;
+  display: flow-root;
   align-items: center;
   line-height: normal;
 }

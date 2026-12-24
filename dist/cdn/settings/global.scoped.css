@@ -35,23 +35,21 @@
   font-family: var(--font);
   font-size: 0.875rem;
   line-height: 1.5rem;
-  letter-spacing: 0.0313rem;
+  letter-spacing: 0.0125rem;
 }
 
-@media (pointer: fine) {
-  :is(.beer, beer-css) ::-webkit-scrollbar,
-  :is(.beer, beer-css) ::-webkit-scrollbar-thumb,
-  :is(.beer, beer-css) ::-webkit-scrollbar-button {
-    background: none;
-    inline-size: 0.4rem;
-    block-size: 0.4rem;
-  }
+:is(.beer, beer-css) ::-webkit-scrollbar,
+:is(.beer, beer-css) ::-webkit-scrollbar-thumb,
+:is(.beer, beer-css) ::-webkit-scrollbar-button {
+  background: none;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 1rem;
+}
 
-  :is(.beer, beer-css) :is(:focus, :hover)::-webkit-scrollbar-thumb,
-  :is(.beer, beer-css) :has(:focus, :hover)::-webkit-scrollbar-thumb {
-    background: var(--outline);
-    border-radius: 1rem;
-  }
+:is(.beer, beer-css) :is(:hover)::-webkit-scrollbar-thumb,
+:is(.beer, beer-css) :has(:focus)::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
 }
 
 @media (pointer: coarse) {

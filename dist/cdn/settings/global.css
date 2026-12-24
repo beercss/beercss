@@ -33,23 +33,21 @@ body {
   font-family: var(--font);
   font-size: 0.875rem;
   line-height: 1.5rem;
-  letter-spacing: 0.0313rem;
+  letter-spacing: 0.0125rem;
 }
 
-@media (pointer: fine) {
-  body ::-webkit-scrollbar,
-  body ::-webkit-scrollbar-thumb,
-  body ::-webkit-scrollbar-button {
-    background: none;
-    inline-size: 0.4rem;
-    block-size: 0.4rem;
-  }
+body ::-webkit-scrollbar,
+body ::-webkit-scrollbar-thumb,
+body ::-webkit-scrollbar-button {
+  background: none;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 1rem;
+}
 
-  body :is(:focus, :hover)::-webkit-scrollbar-thumb,
-  body :has(:focus, :hover)::-webkit-scrollbar-thumb {
-    background: var(--outline);
-    border-radius: 1rem;
-  }
+body :is(:hover)::-webkit-scrollbar-thumb,
+body :has(:focus)::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
 }
 
 @media (pointer: coarse) {
